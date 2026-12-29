@@ -379,6 +379,11 @@ then
   export PATH="$HOME/.cabal/bin:$PATH"
 fi
 
+if [[ -d $HOME/.ghcup/bin ]]
+then
+  export PATH="$HOME/.ghcup/bin:$PATH"
+fi
+
 if [[ -d $HOME/.opam/default/bin ]]
 then
   export PATH="$HOME/.opam/default/bin:$PATH"
