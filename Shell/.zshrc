@@ -439,6 +439,12 @@ linux*)
     alias pbcd=pbpopd
   fi
 
+  # VTE shell integration (e.g. GNOME Terminal).
+  if [[ -n ${VTE_VERSION-} && -r /etc/profile.d/vte-2.91.sh ]]
+  then
+    source /etc/profile.d/vte-2.91.sh
+  fi
+
   # Windows Terminal shell integration (direct interactive sessions only).
   # https://learn.microsoft.com/en-us/windows/terminal/tutorials/shell-integration
   if [[ -o interactive && -t 1 && -n ${WT_SESSION-} &&
