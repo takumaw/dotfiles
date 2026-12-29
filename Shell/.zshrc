@@ -411,13 +411,6 @@ linux*)
   if (( $+commands[xdg-open] ))
   then
     alias open=xdg-open
-  elif (( $+commands[gnome-open] ))
-  then
-    alias open=gnome-open
-  fi
-  if (( $+commands[wslview] ))
-  then
-    alias open=wslview
   fi
 
   # Provide macOS-style pbcopy/pbpaste on Linux: via xsel under X11, or by
