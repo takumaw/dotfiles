@@ -489,44 +489,13 @@ linux*)
       _wt_update_cwd
     fi
   fi
-
-  #if [ -d "~/.linuxbrew" ]
-  #then
-  #  eval "$(~/.linuxbrew/bin/brew shellenv)"
-  #elif [ -d "/home/linuxbrew" ]
-  #then
-  #  eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
-  #fi
-  #if [ -f /etc/zsh_command_not_found ]
-  #then
-  #  source /etc/zsh_command_not_found &> /dev/null
-  #fi
   ;;
 darwin*)
   alias lll="ll -D '%Y-%m-%d %H:%M:%S'"
-
-  #if [ -d "/opt/homebrew" ]
-  #then
-  #  eval "$(/opt/homebrew/bin/brew shellenv)"
-  #fi
-  #if [ -f /opt/homebrew/Library/Taps/homebrew/homebrew-command-not-found/handler.sh ]
-  #then
-  #  HB_CNF_HANDLER="/opt/homebrew/Library/Taps/homebrew/homebrew-command-not-found/handler.sh"
-  #  if [ -f "$HB_CNF_HANDLER" ]; then
-  #    source "$HB_CNF_HANDLER";
-  #  fi
-  #fi
   ;;
 *)
   ;;
 esac
-
-#if type -p wsl.exe &> /dev/null
-#then
-#  export WSL_VERSION=$(wsl.exe -l -v | grep -a '[*]' | sed 's/[^0-9]*//g')   
-#  export WSL_HOST=$(tail -1 /etc/resolv.conf | cut -d' ' -f2)
-#fi
-
 
 #
 # Includes
