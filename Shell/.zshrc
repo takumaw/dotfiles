@@ -426,17 +426,11 @@ linux*)
   then
     alias pbcopy='xsel --clipboard --input'
     alias pbpaste='xsel --clipboard --output'
-    function pbpopd() { cd `pbpaste` }
-    function pbpushd() { pwd | pbcopy; cd $@ }
-    alias pbcd=pbpopd
   fi
   if (( $+commands[wsl.exe] ))
   then
     function pbcopy() { cat | clip.exe }
     alias pbpaste='powershell.exe -c Get-Clipboard'
-    function pbpopd() { cd `pbpaste` }
-    function pbpushd() { pwd | clip.exe; cd $@ }
-    alias pbcd=pbpopd
   fi
 
   # VTE shell integration (e.g. GNOME Terminal).
@@ -530,9 +524,6 @@ linux*)
   ;;
 darwin*)
   alias lll="ll -D '%Y-%m-%d %H:%M:%S'"
-  function pbpopd() { cd "`pbpaste`" }
-  function pbpushd() { pwd | pbcopy; cd $@ }
-  alias pbcd=pbpopd
 
   #if [ -d "/opt/homebrew" ]
   #then
