@@ -439,6 +439,77 @@ linux*)
     alias pbcd=pbpopd
   fi
 
+  # Windows Terminal shell integration (direct interactive sessions only).
+  # https://learn.microsoft.com/en-us/windows/terminal/tutorials/shell-integration
+  if [[ -o interactive && -t 1 && -n ${WT_SESSION-} &&
+        -z ${SSH_CONNECTION-} && -z ${TMUX-} && -z ${STY-} &&
+        $TERM != (screen*|tmux*|dumb) ]]
+  then
+    autoload -Uz add-zsh-hook
+
+    typeset -g _wt_mark_state=initial
+
+    function _wt_update_cwd()
+    {
+      local windows_path
+      windows_path=$(wslpath -w "$PWD" 2>/dev/null) || return 0
+      if [[ -n $windows_path && $windows_path != *[[:cntrl:]]* && $windows_path != *\"* ]]
+      then
+        printf '\e]9;9;"%s"\e\\' "$windows_path"
+      fi
+      return 0
+    }
+
+    function _wt_precmd()
+    {
+      local ret=$?
+      case $_wt_mark_state in
+      command)
+        printf '\e]133;D;%s\e\\' "$ret"
+        ;;
+      prompt)
+        printf '\e]133;D\e\\'
+        ;;
+      esac
+      _wt_mark_state=prompt
+      printf '\e]133;A\e\\'
+    }
+
+    function _wt_line_init()
+    {
+      if (( $+widgets[_wt_original_line_init] ))
+      then
+        zle _wt_original_line_init -- "$@"
+      fi
+      if [[ $CONTEXT == start ]]
+      then
+        printf '\e]133;B\e\\'
+      fi
+      return 0
+    }
+
+    function _wt_preexec()
+    {
+      _wt_mark_state=command
+      printf '\e]133;C\e\\'
+    }
+
+    add-zsh-hook precmd _wt_precmd
+    add-zsh-hook preexec _wt_preexec
+    # Preserve the distribution's ZLE initialization (e.g. Ubuntu's smkx).
+    if (( $+widgets[zle-line-init] )) && [[ $widgets[zle-line-init] != user:_wt_line_init ]]
+    then
+      zle -A zle-line-init _wt_original_line_init
+    fi
+    zle -N zle-line-init _wt_line_init
+
+    if (( $+commands[wslpath] ))
+    then
+      add-zsh-hook chpwd _wt_update_cwd
+      _wt_update_cwd
+    fi
+  fi
+
   #if [ -d "~/.linuxbrew" ]
   #then
   #  eval "$(~/.linuxbrew/bin/brew shellenv)"
