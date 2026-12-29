@@ -413,19 +413,6 @@ linux*)
     alias open=xdg-open
   fi
 
-  # Provide macOS-style pbcopy/pbpaste on Linux: via xsel under X11, or by
-  # bridging to the Windows clipboard (clip.exe / Get-Clipboard) under WSL.
-  if (( $+commands[xsel] ))
-  then
-    alias pbcopy='xsel --clipboard --input'
-    alias pbpaste='xsel --clipboard --output'
-  fi
-  if (( $+commands[wsl.exe] ))
-  then
-    function pbcopy() { cat | clip.exe }
-    alias pbpaste='powershell.exe -c Get-Clipboard'
-  fi
-
   # VTE shell integration (e.g. GNOME Terminal).
   if [[ -n ${VTE_VERSION-} && -r /etc/profile.d/vte-2.91.sh ]]
   then
