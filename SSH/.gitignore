@@ -1,4 +1,4 @@
 # SSH keys and configuration are managed separately from this repository.
 # Track only this file; ignore everything else.
-*
-!.gitignore
+/*
+!/.gitignore
