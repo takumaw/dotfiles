@@ -7,6 +7,12 @@
 
 set -eEu -o pipefail
 
+# Run from the repository root under $HOME.
+if [[ "$PWD" != "$HOME/"* || ! ./install.sh -ef "${BASH_SOURCE[0]}" ]]; then
+    printf '%s\n' 'Run install.sh from the repository root under $HOME.' >&2
+    exit 1
+fi
+
 # Repository path relative to $HOME. Keeping it relative makes every symlink
 # below relative too, so the repo works wherever it lives under home
 # (~/Config, ~/Config/Profiles/<name>, ...) without editing this script.
@@ -15,10 +21,14 @@ REPO_DIR=${PWD#"$HOME"/}
 # Move to the home directory
 cd "${HOME}"
 
-# Replace any existing target before linking. The -L test also catches a
-# dangling symlink, which -e alone would miss, so re-running is always safe.
+# Replace existing symlinks, including dangling ones, but preserve real files.
 symlink() {
-    [[ -e "$2" || -L "$2" ]] && rm "$2"
+    if [[ -L "$2" ]]; then
+        rm "$2"
+    elif [[ -e "$2" ]]; then
+        printf 'Refusing to replace non-symlink: %s\n' "$2" >&2
+        return 1
+    fi
     ln -s "$1" "$2"
 }
 
