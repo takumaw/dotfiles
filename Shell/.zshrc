@@ -248,19 +248,18 @@ function wget () {
 # Viewers & Editors Support
 #
 
-export EDITOR=vim
 export PAGER=less
 export LESS="--RAW-CONTROL-CHARS"
 
 alias grep="grep --color=auto"
-alias egrep="egrep --color=auto"
-alias fgrep="fgrep --color=auto"
 alias diff="diff --color=auto"
 
 if (( $+commands[vim] ))
 then
+  export EDITOR=vim
   alias vi="vim"
 else
+  export EDITOR=vi
   alias vim="vi"
 fi
 
