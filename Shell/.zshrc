@@ -13,12 +13,8 @@
 # http://zsh.sourceforge.net/Doc/Release/Prompt-Expansion.html
 #
 
-setopt PROMPT_SUBST
-setopt TRANSIENT_RPROMPT
-
 PROMPT="%S%n@%M (ret: %?, %j jobs)%s
 %~ %# "
-#export REPORTTIME=0
 
 
 #
@@ -135,14 +131,11 @@ autoload -Uz compinit
 # Reuse the completion dump, but check ownership and permissions each time.
 # Ignore insecure completion files and directories instead of loading them.
 compinit -i
-#autoload -U predict-on
-#predict-on
 
 zstyle ':completion:*' completer _complete _ignored _prefix
 zstyle ':completion:*' description true
 zstyle ':completion:*' extra-verbose true
 zstyle ':completion:*' file-list true
-#zstyle ':completion:*' format 'Completing %d'
 zstyle ':completion:*' group-name ''
 zstyle ':completion:*' list-colors ${(s.:.)LS_COLORS}
 zstyle ':completion:*' list-prompt '%SAt %p: Hit TAB for more, or the character to insert%s'
@@ -151,7 +144,6 @@ zstyle ':completion:*' menu yes select
 zstyle ':completion:*' rehash true
 zstyle ':completion:*' select-prompt '%SScrolling active: current selection at %p%s'
 zstyle ':completion:*' separate-sections true
-#zstyle ':completion:*' show-ambiguity true # buggy with file-list true
 zstyle ':completion:*' squeeze-slashes true
 zstyle ':completion:*' substitute false
 zstyle ':completion:*' use-cache true
@@ -177,9 +169,6 @@ bindkey "^[OB" history-beginning-search-forward-end
 
 setopt AUTO_PUSHD
 setopt PUSHD_IGNORE_DUPS
-
-# Auto-list directory contents on every cd.
-#function chpwd() { ls --color=always }
 
 
 #
@@ -319,7 +308,6 @@ then
   then
     export PYENV_ROOT="$HOME/.pyenv"
     export PATH="$PYENV_ROOT/shims:$PYENV_ROOT/bin:$PATH"
-    #eval "$(pyenv init -)"
     export PYENV_SHELL=zsh
     [ -f $PYENV_ROOT/completions/pyenv.$PYENV_SHELL ] && source $PYENV_ROOT/completions/pyenv.$PYENV_SHELL
     # Lightweight pyenv shim instead of `eval "$(pyenv init -)"`: only the
