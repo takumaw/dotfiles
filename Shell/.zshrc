@@ -360,22 +360,6 @@ then
 fi
 
 #
-# Terminal-specific
-#
-
-case $TERM in
-screen*)
-  # Under screen/tmux, name the window after the running command (preexec) and
-  # reset it to the shell name when idle (precmd). \ek...\e\\ is the title escape.
-  function preexec() { echo -ne "\ek${1%% *}\e\\" }
-  function precmd() { echo -ne "\ek${SHELL:t}\e\\" }
-  ;;
-*)
-  ;;
-esac
-
-
-#
 # Environment-specific
 #
 
