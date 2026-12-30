@@ -35,7 +35,7 @@ setopt HIST_REDUCE_BLANKS
 setopt SHARE_HISTORY
 
 HISTFILE=~/.zsh_history
-HISTSIZE=10000
+HISTSIZE=100000
 SAVEHIST=100000
 
 
@@ -132,15 +132,9 @@ setopt EXTENDED_GLOB
 setopt MAGIC_EQUAL_SUBST
 
 autoload -Uz compinit
-# Fully rebuild the completion dump at most once a day (when .zcompdump is
-# older than 24h); otherwise -C trusts the cached dump and skips the scan.
-# -u silences "insecure directory" warnings for group-writable fpath dirs.
-if [[ -n ${ZDOTDIR:-$HOME}/.zcompdump(#qN.mh+24) ]]
-then
-  compinit -u
-else
-  compinit -C -u
-fi
+# Reuse the completion dump, but check ownership and permissions each time.
+# Ignore insecure completion files and directories instead of loading them.
+compinit -i
 #autoload -U predict-on
 #predict-on
 
