@@ -35,21 +35,6 @@ symlink "${REPO_DIR}/Shell/.zshrc" .zshrc
 mkdir -p .config/uv
 symlink "../../${REPO_DIR}/Python/uv.toml" .config/uv/uv.toml
 
-# ~/.ssh itself stays a real local directory: sshd (with StrictModes and,
-# on macOS, TCC) must be able to read authorized_keys without following a
-# symlink into a synced folder, and known_hosts is machine-local state.
-# Only the shared files (config and keys) are linked in, one by one.
-mkdir -p .ssh
-chmod 700 .ssh
-for f in "${REPO_DIR}"/SSH/*; do
-    [[ -f "$f" ]] || continue
-    case "$(basename "$f")" in
-        .gitignore|authorized_keys|known_hosts|known_hosts.old) continue ;;
-    esac
-    symlink "../$f" ".ssh/$(basename "$f")"
-    chmod 600 "$f"
-done
-
 if [[ -d .claude ]]; then
     symlink "../${REPO_DIR}/Agents/AGENTS.md" .claude/CLAUDE.md
 
