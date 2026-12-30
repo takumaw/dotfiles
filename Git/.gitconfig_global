@@ -2,14 +2,18 @@
 # .gitconfig_global
 # https://git-scm.com/docs/git-config
 #
+
+# General settings
 [user]
     useConfigOnly = true
 [core]
-    excludesFile = ~/.gitignore_global
     # Normalize NFD filenames produced by macOS back to NFC, so paths match on other OSes.
     precomposeUnicode = true
+    excludesFile = ~/.gitignore_global
 [init]
     defaultBranch = main
+
+# Synchronization and integration
 [transfer]
     # Verify object integrity on every fetch/receive; rejects corrupt or tampered data.
     fsckObjects = true
@@ -23,11 +27,16 @@
     autoStash = true
     # Move other branch tips that point into the rebased range along with it.
     updateRefs = true
+[merge]
+    # Show the common ancestor in conflict markers, making 3-way resolution easier.
+    conflictStyle = zdiff3
 [push]
     # First push of a new branch sets its upstream automatically (no `-u` needed).
     autoSetupRemote = true
     default = simple
     followTags = true
+
+# Inspection and display
 [status]
     branch = true
     showStash = true
@@ -38,6 +47,3 @@
     mnemonicPrefix = true
     # More readable diffs than the default Myers, especially for code.
     algorithm = histogram
-[merge]
-    # Show the common ancestor in conflict markers, making 3-way resolution easier.
-    conflictStyle = zdiff3
