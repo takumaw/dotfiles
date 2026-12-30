@@ -1,0 +1,17 @@
+#
+# .gitconfig
+# Copy to ~/.gitconfig and configure your identity.
+#
+[include]
+    path = ~/.gitconfig_global
+
+[user]
+    # name = Your Name
+    # email = you@example.com
+    # signingKey = YOUR_KEY_ID
+
+# Enable signing if a signing key is available.
+# [commit]
+#     gpgSign = true
+# [tag]
+#     gpgSign = true

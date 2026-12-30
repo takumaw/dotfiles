@@ -1,21 +1,15 @@
 #
-# .gitconfig
+# .gitconfig_global
 # https://git-scm.com/docs/git-config
 #
 [user]
-    name = Takuma Watanabe
-    email = takumaw@sfo.kuramae.ne.jp
-    signingKey = 0CC49C7EF2A82A0BA7424758A6B2264573065648
+    useConfigOnly = true
 [core]
     excludesFile = ~/.gitignore_global
     # Normalize NFD filenames produced by macOS back to NFC, so paths match on other OSes.
     precomposeUnicode = true
 [init]
     defaultBranch = main
-[commit]
-    gpgSign = true
-[tag]
-    gpgSign = true
 [transfer]
     # Verify object integrity on every fetch/receive; rejects corrupt or tampered data.
     fsckObjects = true

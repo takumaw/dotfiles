@@ -27,7 +27,7 @@ symlink "${REPO_DIR}/Editor/tmux.conf" .tmux.conf
 symlink "${REPO_DIR}/Editor/.vimrc" .vimrc
 symlink "${REPO_DIR}/Editor/.latexmkrc" .latexmkrc
 
-symlink "${REPO_DIR}/Git/.gitconfig" .gitconfig
+symlink "${REPO_DIR}/Git/.gitconfig_global" .gitconfig_global
 symlink "${REPO_DIR}/Git/.gitignore_global" .gitignore_global
 
 symlink "${REPO_DIR}/Shell/.zshrc" .zshrc
