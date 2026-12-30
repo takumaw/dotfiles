@@ -34,26 +34,3 @@ symlink "${REPO_DIR}/Shell/.zshrc" .zshrc
 
 mkdir -p .config/uv
 symlink "../../${REPO_DIR}/Python/uv.toml" .config/uv/uv.toml
-
-if [[ -d .claude ]]; then
-    symlink "../${REPO_DIR}/Agents/AGENTS.md" .claude/CLAUDE.md
-
-    # Link each skill individually instead of the whole directory, so that
-    # profile repos (Profiles/<name>) can add their own skills next to these.
-    # Keeping ~/.claude/skills a real directory also keeps skills synced from
-    # claude.ai out of this repository.
-    [[ -L .claude/skills ]] && rm .claude/skills
-    mkdir -p .claude/skills
-    for s in "${REPO_DIR}"/Agents/skills/*/; do
-        [[ -f "${s}SKILL.md" ]] || continue
-        symlink "../../${s%/}" ".claude/skills/$(basename "$s")"
-    done
-    # Drop links to skills that no longer exist.
-    find .claude/skills -maxdepth 1 -xtype l -delete
-fi
-
-if [[ -d .gemini ]]; then
-    mkdir -p .gemini/config
-    symlink "../../${REPO_DIR}/Agents/AGENTS.md" .gemini/config/AGENTS.md
-    symlink "../../${REPO_DIR}/Agents/skills" .gemini/config/skills
-fi

@@ -1,0 +1,15 @@
+# エージェントマシン設定
+
+- ホスト名: <hostname>
+- OS: <operating-system>
+- マシンの役割: <machine-role>
+- ネットワーク環境: <network-environment>
+- 共通設定ディレクトリ: <absolute-path-to-Agents>
+
+## 共通設定
+
+@<absolute-path-to-Agents>/AGENTS.global.md
+
+## マシン固有の指示
+
+必要に応じて、このマシン固有の指示や追加のインポートを記述する。共通設定よりも具体的な指示がある場合は、そちらを優先する。
