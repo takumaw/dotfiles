@@ -168,7 +168,7 @@ bindkey "^[OB" history-beginning-search-forward-end
 #
 
 setopt AUTO_PUSHD
-setopt PUSHD_IGNORE_DUPS
+unsetopt PUSHD_IGNORE_DUPS
 
 
 #
