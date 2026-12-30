@@ -9,41 +9,49 @@
 [core]
     # Normalize NFD filenames produced by macOS back to NFC, so paths match on other OSes.
     precomposeUnicode = true
+    quotePath = false
     excludesFile = ~/.gitignore_global
 [init]
     defaultBranch = main
 
 # Synchronization and integration
 [transfer]
+    credentialsInUrl = warn
     # Verify object integrity on every fetch/receive; rejects corrupt or tampered data.
     fsckObjects = true
 [fetch]
     prune = true
-    pruneTags = true
     parallel = 0  # 0 = let git pick the number of parallel fetch threads
+    writeCommitGraph = true
 [pull]
     rebase = true
 [rebase]
-    autoStash = true
-    # Move other branch tips that point into the rebased range along with it.
-    updateRefs = true
+    missingCommitsCheck = error
 [merge]
     # Show the common ancestor in conflict markers, making 3-way resolution easier.
     conflictStyle = zdiff3
+[rerere]
+    enabled = true
 [push]
     # First push of a new branch sets its upstream automatically (no `-u` needed).
     autoSetupRemote = true
     default = simple
-    followTags = true
+    useForceIfIncludes = true
 
 # Inspection and display
 [status]
     branch = true
     showStash = true
     showUntrackedFiles = all
+[branch]
+    sort = -committerdate
+[tag]
+    sort = -version:refname
 [log]
     date = iso
 [diff]
     mnemonicPrefix = true
     # More readable diffs than the default Myers, especially for code.
     algorithm = histogram
+    colorMoved = zebra
+    colorMovedWS = allow-indentation-change
