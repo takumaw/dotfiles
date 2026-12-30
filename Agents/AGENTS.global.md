@@ -119,44 +119,14 @@
 
 ### 知見の記録
 
-- 再利用可能な知見は、エージェント固有のメモリ機能ではなく CLAUDE.md への追記を優先する。
+- 再利用可能な知見は、エージェント固有のメモリ機能ではなく、適切な共通設定、環境別文書、またはプロジェクトの指示ファイルへの記録を優先する。
 - メモリに書くのは、その環境固有で、リポジトリに置く価値がないものだけ。
 
-## Windows 固有ルール
+## 環境別の補足文書
 
-このセクションは Windows / WSL2 環境でのみ必要（macOS 等のエージェントは無視していい）。
+以下の文書は、このファイルが置かれている共通設定ディレクトリを起点とする。該当する環境で関連する作業を行うときに参照し、無関係な作業では読み込まない。
 
-### 権限昇格
-
-- Windows 上で管理者権限が必要な操作は、Windows の `sudo` コマンドで昇格する（WSL2 内の sudo とは別物）
-
-### パスとファイルシステム
-
-- Windows のホームディレクトリ名は WSL2 のユーザー名と一致するとは限らない。`/mnt/c/Users/<名前>` を推測で組み立てず、`$env:USERPROFILE` で確認する
-- パス変換は手書きせず WSL2 側の `wslpath` を使う（`-w` で Windows パス、`-u` で WSL パス）
-- `/mnt/c` 越しのファイル操作は 9P 経由で非常に遅い。リポジトリは WSL 側、Windows アプリが触るファイルは Windows 側に置く
-- Windows 側で作ったファイルを WSL で実行すると CRLF で死ぬことがある（`bad interpreter: /bin/bash^M` はこれ）
-- Windows 側での作業中、カレントディレクトリが UNC パス（`\wsl$\...` など）だと `cmd` 系コマンドが動かないことがある
-
-### Windows のシンボリックリンク
-
-- ここでの対象は Windows ファイルシステム上の symlink。WSL2 内のものは通常の `ln -s` でよい
-- `New-Item -ItemType SymbolicLink` は Developer Mode オンでも管理者権限で失敗することがある。WSL から `/mnt/c/` への `ln -s` は WSL 形式（LX_SYMLINK）になり Windows から辿れない。作成は必ず `sudo cmd /c "del /f /a ... && mklink ..."` のワンライナーで行う
-- `del /f /a` の `/a` は必須。ないと隠しファイルを消せず、`&&` で繋いだ `mklink` ごと静かにスキップされる
-- 「先に消してから作る」を分けると、作成失敗時にリンクが消えたままになる。ワンライナーで原子的に
-- 元ファイルの属性（Hidden 等）は `(Get-Item <path> -Force).Attributes` で控え、作成後に `attrib` で引き継ぐ。リンク自体に付けるときは `/L` を付ける（デフォルトはリンク先に作用する）
-
-### Windows から WSL2 へのコマンド実行
-
-- `wsl --shell-type login << 'SCRIPT'` のヒアドキュメント形式で渡す
-- シェル決め打ち（`wsl -e bash` 等）はしない。ログインシェルの環境構築（プロキシ等）を素通りするし、デフォルトシェルは変わりうる。スクリプトは POSIX 互換寄りに書く
-- `wsl <シェル> -c '...'` はクォートが三段解釈で壊れやすい。使わない
-- スクリプトにヒアドキュメントが含まれる場合、デリミタ名の衝突で外側が早期終了する。内容に含まれない名前にすること
-- 呼び出し元が PowerShell の場合、`<<` は構文エラーになるし、パイプ（`@'...'@ | wsl`）も UTF-16 BOM と CRLF が混入して壊れる（`command not found: ﻿locale^M` のような事故になる）。BOM なし UTF-8 の一時ファイルに書いて cmd の `<` リダイレクトで渡す：
-
-  ```powershell
-  $tmp = [System.IO.Path]::GetTempFileName()
-  [System.IO.File]::WriteAllText($tmp, "スクリプト本文`n", (New-Object System.Text.UTF8Encoding $false))
-  cmd /c "wsl --shell-type login < `"$tmp`""
-  Remove-Item $tmp
-  ```
+- `docs/macos.md`：macOS 固有の設定や操作を扱う場合。
+- `docs/linux.md`：Linux 固有の設定や操作を扱う場合。
+- `docs/windows.md`：Windows ネイティブの設定、権限昇格、またはファイルシステム上のシンボリックリンクを扱う場合。
+- `docs/wsl.md`：WSL2 の設定、または Windows と WSL2 の間でファイル操作やコマンド実行を行う場合。
