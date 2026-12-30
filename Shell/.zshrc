@@ -288,9 +288,13 @@ then
   export PATH="$HOME/.local/bin:$PATH"
 fi
 
+if [[ -d $HOME/.local/share/man ]]
+then
+  export MANPATH="$HOME/.local/share/man:${MANPATH-}"
+fi
+
 if (( $+commands[python3] ))
 then
-  export MANPATH="$HOME/.local/share/man:$MANPATH"
   if (( $+commands[pyenv] )) || [[ -x $HOME/.pyenv/bin/pyenv ]]
   then
     export PYENV_ROOT="$HOME/.pyenv"
