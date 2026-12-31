@@ -192,7 +192,7 @@ alias rsync="rsync -avhP --partial-dir=.rsync-partial"
 # download defaults (resume, retry, no-clobber). Keeps these habits working on
 # minimal boxes that ship only curl.
 function wcurl () {
-  if (( $+commands[wcurl] ))
+  if whence -p wcurl >/dev/null
   then
     command wcurl $@
   else
@@ -202,7 +202,7 @@ function wcurl () {
   fi
 }
 function wget () {
-  if (( $+commands[wget] ))
+  if whence -p wget >/dev/null
   then
     command wget $@
   else
@@ -222,7 +222,7 @@ export LESS="--RAW-CONTROL-CHARS"
 alias grep="grep --color=auto"
 alias diff="diff --color=auto"
 
-if (( $+commands[vim] ))
+if whence -p vim >/dev/null
 then
   export EDITOR=vim
   alias vi="vim"
@@ -235,20 +235,20 @@ fi
 # Containers Support
 #
 
-if (( $+commands[docker] ))
+if whence -p docker >/dev/null
 then
   # Run a container with the current dir mounted at the same path and set as
   # the working dir, so relative paths on the command line just work.
   function docker-run-here () { docker run -v "$PWD:$PWD" -w "$PWD" "$@" }
 fi
 
-if (( $+commands[podman] ))
+if whence -p podman >/dev/null
 then
   # Same as docker-run-here, for podman.
   function podman-run-here () { podman run -v "$PWD:$PWD" -w "$PWD" "$@" }
 fi
 
-if (( $+commands[container] ))
+if whence -p container >/dev/null
 then
   # Same as docker-run-here, for Apple container.
   function container-run-here () { container run -v "$PWD:$PWD" -w "$PWD" "$@" }
@@ -271,9 +271,9 @@ then
   export MANPATH="$HOME/.local/share/man:${MANPATH-}"
 fi
 
-if (( $+commands[python3] ))
+if whence -p python3 >/dev/null
 then
-  if (( $+commands[pyenv] )) || [[ -x $HOME/.pyenv/bin/pyenv ]]
+  if whence -p pyenv >/dev/null || [[ -x $HOME/.pyenv/bin/pyenv ]]
   then
     export PYENV_ROOT="$HOME/.pyenv"
     export PATH="$PYENV_ROOT/shims:$PYENV_ROOT/bin:$PATH"
@@ -302,7 +302,7 @@ then
 fi
 
 # Derive JAVA_HOME from the installed JDK on Linux, unless already set.
-if [[ $OSTYPE == linux* && -z ${JAVA_HOME-} ]] && (( $+commands[javac] ))
+if [[ $OSTYPE == linux* && -z ${JAVA_HOME-} ]] && whence -p javac >/dev/null
 then
   _jdk_home=${commands[javac]:A:h:h}
   if [[ -x $_jdk_home/bin/java && -x $_jdk_home/bin/javac ]]
@@ -345,7 +345,7 @@ fi
 case $OSTYPE in
 linux*)
   alias lll="ll --time-style '+%Y-%m-%d %H:%M:%S'"
-  if (( $+commands[xdg-open] ))
+  if whence -p xdg-open >/dev/null
   then
     alias open=xdg-open
   fi
@@ -420,7 +420,7 @@ linux*)
     fi
     zle -N zle-line-init _wt_line_init
 
-    if (( $+commands[wslpath] ))
+    if whence -p wslpath >/dev/null
     then
       add-zsh-hook chpwd _wt_update_cwd
       _wt_update_cwd
