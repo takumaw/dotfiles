@@ -268,13 +268,13 @@ if (( $+commands[docker] ))
 then
   # Run a container with the current dir mounted at the same path and set as
   # the working dir, so relative paths on the command line just work.
-  function docker-run-here () { docker run -v $(pwd):$(pwd) -w $(pwd) $@ }
+  function docker-run-here () { docker run -v "$PWD:$PWD" -w "$PWD" "$@" }
 fi
 
 if (( $+commands[podman] ))
 then
   # Same as docker-run-here, for podman.
-  function podman-run-here () { podman run -v $(pwd):$(pwd) -w $(pwd) $@ }
+  function podman-run-here () { podman run -v "$PWD:$PWD" -w "$PWD" "$@" }
 fi
 
 if (( $+commands[container] ))
