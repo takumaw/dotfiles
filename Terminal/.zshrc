@@ -277,6 +277,12 @@ then
   function podman-run-here () { podman run -v $(pwd):$(pwd) -w $(pwd) $@ }
 fi
 
+if (( $+commands[container] ))
+then
+  # Same as docker-run-here, for Apple container.
+  function container-run-here () { container run -v "$PWD:$PWD" -w "$PWD" "$@" }
+fi
+
 
 #
 # Development Tools Support
