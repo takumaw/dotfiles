@@ -438,14 +438,8 @@ esac
 # Includes
 #
 
-# include_files=(
-#   ~/.zsh.d/zshrc/*(-.N)
-#   ~/.zshrc.*(-.N)
-#   ~/.zshrc_*(-.N)
-#   ~/.zshrc-*(-.N)
-# )
-
-# for include_file in $include_files
-# do
-#     source $include_file
-# done
+for include_file in "${ZDOTDIR:-$HOME}"/.zshrc.d/*.zsh(-.N)
+do
+  source "$include_file"
+done
+unset include_file
