@@ -114,9 +114,8 @@ setopt EXTENDED_GLOB
 setopt MAGIC_EQUAL_SUBST
 
 autoload -Uz compinit
-# Reuse the completion dump, but check ownership and permissions each time.
-# Ignore insecure completion files and directories instead of loading them.
-compinit -i
+# Trust the configured completion paths, but retain automatic dump refresh.
+compinit -u
 
 zstyle ':completion:*' completer _complete _ignored _prefix
 zstyle ':completion:*' description true
