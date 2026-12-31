@@ -300,10 +300,11 @@ then
   }
 fi
 
-# Derive JAVA_HOME from the installed JDK on Linux, unless already set.
-if [[ $OSTYPE == linux* && -z ${JAVA_HOME-} ]] && whence -p javac >/dev/null
+# Derive JAVA_HOME from the system JDK on Linux, unless already set.
+if [[ $OSTYPE == linux* && -z ${JAVA_HOME-} && -x /usr/bin/javac ]]
 then
-  _jdk_home=${commands[javac]:A:h:h}
+  _jdk_home=/usr/bin/javac
+  _jdk_home=${_jdk_home:A:h:h}
   if [[ -x $_jdk_home/bin/java && -x $_jdk_home/bin/javac ]]
   then
     export JAVA_HOME=$_jdk_home
