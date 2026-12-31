@@ -100,20 +100,7 @@ export LS_COLORS='rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;
 # http://zsh.sourceforge.net/Doc/Release/Completion-System.html
 #
 
-typeset -U path PATH fpath
-fpath=(
-  ~/.local/share/zsh/site-functions(/N)
-  ~/.local/share/zsh/vendor-completions(/N)
-  ~/.local/share/zsh/zsh-completions(/N)
-  /opt/homebrew/share/zsh/site-functions(/N)
-  /usr/local/share/zsh/site-functions(/N)
-  /usr/local/share/zsh/vendor-completions(/N)
-  /usr/local/share/zsh-completions(/N)
-  /usr/share/zsh/site-functions(/N)
-  /usr/share/zsh/vendor-completions(/N)
-  /usr/share/zsh/zsh-completions(/N)
-  $fpath
-)
+typeset -U fpath FPATH
 
 setopt AUTO_PARAM_SLASH
 setopt AUTO_REMOVE_SLASH
@@ -287,6 +274,8 @@ fi
 #
 # Development Tools Support
 #
+
+typeset -U path PATH
 
 if [[ -d $HOME/.local/bin ]]
 then
