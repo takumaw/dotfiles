@@ -6,10 +6,9 @@ Personal dotfiles, managed as symlinks into `$HOME`.
 
 - `Agents/` — Instructions for AI coding agents
 - `Git/` — Git config and global ignore rules
-- `PGP/` — Local PGP files (untracked)
 - `Profiles/` — Local environment-specific config repos (untracked)
 - `Python/` — Python tooling config
-- `SSH/` — Local SSH files (untracked)
+- `SSH/` — Local SSH config (untracked)
 - `Terminal/` — Shell and terminal config
 - `Text/` — Text processing config
 
@@ -30,8 +29,7 @@ Create machine-specific configuration separately:
 
 - `Git/.gitconfig.template` — Create `~/.gitconfig` with local identity and signing settings.
 - `Agents/AGENTS.md.template` — Create the local agent entry point as needed.
-
-Configure SSH and PGP files separately.
+- `SSH/` — Create local SSH configuration; store keys outside the repository.
 
 ## Profiles
 
