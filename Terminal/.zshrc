@@ -271,34 +271,33 @@ then
   export MANPATH="$HOME/.local/share/man:${MANPATH-}"
 fi
 
-if whence -p python3 >/dev/null
+# Initialize pyenv only where its default data directory exists.
+if [[ -d $HOME/.pyenv ]] &&
+   { [[ -x $HOME/.pyenv/bin/pyenv ]] || whence -p pyenv >/dev/null; }
 then
-  if whence -p pyenv >/dev/null || [[ -x $HOME/.pyenv/bin/pyenv ]]
-  then
-    export PYENV_ROOT="$HOME/.pyenv"
-    export PATH="$PYENV_ROOT/shims:$PYENV_ROOT/bin:$PATH"
-    export PYENV_SHELL=zsh
-    [ -f $PYENV_ROOT/completions/pyenv.$PYENV_SHELL ] && source $PYENV_ROOT/completions/pyenv.$PYENV_SHELL
-    # Lightweight pyenv shim instead of `eval "$(pyenv init -)"`: only the
-    # subcommands that must change the current shell (activate/shell/...) are
-    # eval'd; everything else runs as a plain exec. Keeps shell startup cheap.
-    pyenv() {
-      local command
-      command="${1:-}"
-      if [ "$#" -gt 0 ]; then
-        shift
-      fi
-    
-      case "$command" in
-      activate|deactivate|rehash|shell)
-        eval "$(command pyenv "sh-$command" "$@")"
-        ;;
-      *)
-        command pyenv "$command" "$@"
-        ;;
-      esac
-    }
-  fi
+  export PYENV_ROOT="$HOME/.pyenv"
+  export PATH="$PYENV_ROOT/shims:$PYENV_ROOT/bin:$PATH"
+  export PYENV_SHELL=zsh
+  [ -f $PYENV_ROOT/completions/pyenv.$PYENV_SHELL ] && source $PYENV_ROOT/completions/pyenv.$PYENV_SHELL
+  # Lightweight pyenv shim instead of `eval "$(pyenv init -)"`: only the
+  # subcommands that must change the current shell (activate/shell/...) are
+  # eval'd; everything else runs as a plain exec. Keeps shell startup cheap.
+  pyenv() {
+    local command
+    command="${1:-}"
+    if [ "$#" -gt 0 ]; then
+      shift
+    fi
+
+    case "$command" in
+    activate|deactivate|rehash|shell)
+      eval "$(command pyenv "sh-$command" "$@")"
+      ;;
+    *)
+      command pyenv "$command" "$@"
+      ;;
+    esac
+  }
 fi
 
 # Derive JAVA_HOME from the installed JDK on Linux, unless already set.
