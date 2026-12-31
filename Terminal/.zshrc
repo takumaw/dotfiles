@@ -182,27 +182,12 @@ alias chattr="chattr -V"
 
 alias untar="tar -vxf"
 # $@[-1] is the last arg (archive to create), $@[1,-2] the rest (inputs), so
-# usage reads like cp: mktar src... dest.tar.gz. unzipjp decodes Shift_JIS
-# (ms932) filenames in zips created on Japanese Windows.
+# usage reads like cp: mktar src... dest.tar.gz.
 function mktar () { tar -vczf $@[-1] $@[1,-2] }
 function mkzip () { zip -v $@[-1] $@[1,-2] }
-function unzipjp () {
-  local unzip_cmd="unzip"
-  if [[ "$OSTYPE" == darwin* ]]; then
-    if [[ -x /opt/homebrew/opt/unzip/bin/unzip ]]; then
-      unzip_cmd="/opt/homebrew/opt/unzip/bin/unzip"
-    elif [[ -x /usr/local/opt/unzip/bin/unzip ]]; then
-      unzip_cmd="/usr/local/opt/unzip/bin/unzip"
-    elif [[ "$commands[unzip]" == "/usr/bin/unzip" ]]; then
-      echo "ERROR: macOS system unzip does not support the '-O' option."
-      echo "Please install Homebrew's unzip: brew install unzip"
-      return 1
-    fi
-  fi
-  $unzip_cmd -O ms932 "$@"
-}
 
 alias rsync="rsync -avhP --partial-dir=.rsync-partial"
+
 # Prefer the real wcurl/wget when installed, else fall back to curl with sane
 # download defaults (resume, retry, no-clobber). Keeps these habits working on
 # minimal boxes that ship only curl.
