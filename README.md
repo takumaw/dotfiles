@@ -2,6 +2,9 @@
 
 Personal dotfiles, managed as symlinks into `$HOME`.
 
+See the [environment setup guides](https://github.com/takumaw/dotfiles/wiki)
+for operating system and application configuration.
+
 ## Layout
 
 - `Agents/` — Instructions for AI coding agents
